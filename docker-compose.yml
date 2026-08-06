@@ -1,0 +1,56 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelai-api
+    env_file: .env
+    expose:
+      - "8000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /app/logs
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: sentinelai-dashboard
+    expose:
+      - "8501"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: sentinelai-proxy
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      - api
+      - dashboard
+    restart: unless-stopped
+
+# Notes:
+# - The API and dashboard containers expose ports only on the internal
+#   Docker network (`expose`, not `ports`) -- nginx is the single public
+#   entry point and terminates TLS. Never expose 8000/8501 directly on a
+#   production host.
+# - `read_only: true` on the API container means the filesystem is
+#   immutable at runtime; only /app/logs (tmpfs) is writable, limiting the
+#   blast radius of a container compromise.
+# - Put real certificates in ./deploy/certs (see deploy/nginx.conf) or
+#   swap in Caddy/Let's Encrypt/your cloud provider's load balancer.

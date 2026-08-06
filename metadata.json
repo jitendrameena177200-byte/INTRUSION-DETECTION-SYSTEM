@@ -1,0 +1,79 @@
+{
+  "features": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_serror_rate",
+    "protocol_type",
+    "service",
+    "flag"
+  ],
+  "numeric_features": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_serror_rate"
+  ],
+  "categorical_features": [
+    "protocol_type",
+    "service",
+    "flag"
+  ],
+  "class_labels": [
+    "normal",
+    "dos",
+    "probe",
+    "r2l",
+    "u2r"
+  ],
+  "macro_f1": 0.9999,
+  "inference_ms_per_sample": 0.015,
+  "samples_per_second": 66698.2,
+  "trained_rows": 48000,
+  "test_rows": 12000,
+  "sklearn_random_forest_params": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "class_weight": "balanced_subsample"
+  },
+  "isolation_forest_params": {
+    "n_estimators": 250,
+    "contamination": 0.02
+  }
+}
